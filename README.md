@@ -6,9 +6,9 @@
 
 **[Hao-Tang Tsui](https://henrytsui000.github.io/mypage/)** ·
 **[Yu-Rou Tuan](https://lucytuan.github.io/)** ·
-**[Xiaoxuan Ma](https://shirleymaxx.github.io/)** ·
 **[Nicolás Ugrinovic](https://nicolasugrinovic.github.io/)** ·
 **[Takaaki Shiratori](https://sites.google.com/view/takaaki-shiratori/home)** ·
+**[Xiaoxuan Ma](https://shirleymaxx.github.io/)** ·
 **[Kris Kitani](https://kriskitani.github.io/)**
 
 Carnegie Mellon University
@@ -114,8 +114,8 @@ If you find Point2Part useful, please consider citing:
 ```bibtex
 @article{tsui2026point2part,
   title   = {Point2Part: Unified 3D Partitioning from Point Prompts},
-  author  = {Tsui, Hao-Tang and Tuan, Yu-Rou and Ma, Xiaoxuan and
-             Ugrinovic, Nicol{\'a}s and Shiratori, Takaaki and Kitani, Kris},
+  author  = {Tsui, Hao-Tang and Tuan, Yu-Rou and Ugrinovic, Nicol{\'a}s and
+             Shiratori, Takaaki and Ma, Xiaoxuan and Kitani, Kris},
   journal = {arXiv preprint arXiv:2609.38180},
   year    = {2026}
 }
