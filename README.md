@@ -4,6 +4,8 @@
 
 ### Unified 3D Partitioning from Point Prompts
 
+**ICLR 2027**
+
 **[Hao-Tang Tsui](https://henrytsui000.github.io/mypage/)** ·
 **[Yu-Rou Tuan](https://lucytuan.github.io/)** ·
 **[Nicolás Ugrinovic](https://nicolasugrinovic.github.io/)** ·
@@ -112,11 +114,12 @@ releasing their work.
 If you find Point2Part useful, please consider citing:
 
 ```bibtex
-@article{tsui2026point2part,
+@inproceedings{tsui2026point2part,
   title   = {Point2Part: Unified 3D Partitioning from Point Prompts},
   author  = {Tsui, Hao-Tang and Tuan, Yu-Rou and Ugrinovic, Nicol{\'a}s and
              Shiratori, Takaaki and Ma, Xiaoxuan and Kitani, Kris},
-  journal = {arXiv preprint arXiv:2609.38180},
-  year    = {2026}
+  booktitle = {International Conference on Learning Representations},
+  year    = {2027},
+  url     = {https://arxiv.org/abs/2609.38180}
 }
 ```

@@ -3,7 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Point2Part: Unified 3D Partitioning From Point Prompts</title>
+<title>Point2Part: Unified 3D Partitioning from Point Prompts | ICLR 2027</title>
+<meta name="citation_title" content="Point2Part: Unified 3D Partitioning from Point Prompts">
+<meta name="citation_author" content="Hao-Tang Tsui">
+<meta name="citation_author" content="Yu-Rou Tuan">
+<meta name="citation_author" content="Nicolás Ugrinovic">
+<meta name="citation_author" content="Takaaki Shiratori">
+<meta name="citation_author" content="Xiaoxuan Ma">
+<meta name="citation_author" content="Kris Kitani">
+<meta name="citation_conference_title" content="International Conference on Learning Representations">
+<meta name="citation_publication_date" content="2027">
+<meta name="citation_arxiv_id" content="2609.38180">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20x%3D%276%27%20y%3D%276%27%20width%3D%2730%27%20height%3D%2730%27%20rx%3D%277%27%20fill%3D%27%2380AEED%27%2F%3E%3Crect%20x%3D%2741%27%20y%3D%276%27%20width%3D%2717%27%20height%3D%2717%27%20rx%3D%275%27%20fill%3D%27%23B1A0E7%27%2F%3E%3Crect%20x%3D%276%27%20y%3D%2741%27%20width%3D%2752%27%20height%3D%2717%27%20rx%3D%276%27%20fill%3D%27%236F9AE0%27%2F%3E%3C%2Fsvg%3E">
 <meta name="description" content="Part decomposition as a partition of the whole: parts that are exclusive and exhaustive by construction, specified by one 3D point prompt per desired part, from a mesh or a single image.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,8 +146,10 @@ nav.over-light{color:var(--t0);background:var(--navbg);
 .hero h1{max-width:30ch;font-size:clamp(36px,4.3vw,60px)}
 .claim{max-width:none;margin:18px 0 0;font-size:clamp(16px,1.5vw,19px);line-height:1.5;
        color:rgba(255,255,255,.80)}
-.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-     color:rgba(255,255,255,.72);margin-bottom:22px}
+.titleover .venue{display:flex;align-items:center;gap:12px;margin:0 0 15px;
+  font-size:clamp(14px,1.25vw,17px);font-weight:700;letter-spacing:.12em;color:#fff}
+.venue::before{content:"";width:35px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,#b9a5ff,#81bcff)}
 .authors{margin:26px 0 2px;font-size:16.5px;color:rgba(255,255,255,.92)}
 .authors sup{font-size:11px;color:rgba(255,255,255,.6)}
 .authors a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.26);
@@ -315,8 +327,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .hero{height:auto}
   .hero .frame{position:static;height:auto}
   .hero video{height:auto;aspect-ratio:16/9;object-fit:contain;transform:none}
-  .titleover{position:static;opacity:1!important;transform:none!important;filter:none!important;
+  .hero .frame::after,.scroll-cue{display:none}
+  .titleover{position:relative;inset:auto;opacity:1!important;transform:none!important;filter:none!important;
              background:var(--k0);padding:26px 0 44px}
+  .acts{gap:8px}
+  .act{padding-inline:12px}
 }
 @media(max-width:900px){
   :root{--gutter:24px}
@@ -476,7 +491,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span class="scroll-cue" aria-hidden="true"></span>
     <div class="titleover">
       <div class="wrap">
-    <h1>Point2Part: Unified 3D Partitioning From Point Prompts</h1>
+    <p class="venue">ICLR 2027</p>
+    <h1>Point2Part: Unified 3D Partitioning from Point Prompts</h1>
         <p class="authors">
       <a href="https://henrytsui000.github.io/mypage/" target="_blank" rel="noopener">Hao-Tang Tsui</a>,
       <a href="https://lucytuan.github.io/" target="_blank" rel="noopener">Yu-Rou Tuan</a>,
@@ -664,15 +680,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <p class="eyebrow">Citation</p>
     <h2>Cite this work</h2>
-    <p class="lede">The preprint is on arXiv as <b>arXiv:2609.38180</b>.</p>
+    <p class="lede">Accepted at <b>ICLR 2027</b>. Read the <a href="https://arxiv.org/abs/2609.38180">paper on arXiv</a>.</p>
     <div class="cite">
       <button id="citecopy" type="button">Copy</button>
-      <pre id="citebib">@article{tsui2026point2part,
+      <pre id="citebib">@inproceedings{tsui2026point2part,
   title   = {Point2Part: Unified 3D Partitioning from Point Prompts},
   author  = {Tsui, Hao-Tang and Tuan, Yu-Rou and Ugrinovic, Nicol{\'a}s and
              Shiratori, Takaaki and Ma, Xiaoxuan and Kitani, Kris},
-  journal = {arXiv preprint arXiv:2609.38180},
-  year    = {2026}
+  booktitle = {International Conference on Learning Representations},
+  year    = {2027},
+  url     = {https://arxiv.org/abs/2609.38180}
 }</pre>
     </div>
   </div>
@@ -681,7 +698,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>Point2Part</span>
-    <span>Carnegie Mellon University &middot; 2026</span>
+    <span>Carnegie Mellon University &middot; ICLR 2027</span>
   </div>
 </footer>
 
