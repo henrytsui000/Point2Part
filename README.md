@@ -1,6 +1,6 @@
 <div align="center">
 
-# Point2Part: Unified 3D Partitioning from Point Prompts
+# Point2Part<br>Unified 3D Partitioning from Point Prompts
 
 **ICLR 2027**
 
