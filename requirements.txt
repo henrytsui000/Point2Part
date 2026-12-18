@@ -1,0 +1,8 @@
+torch>=2.1
+numpy
+scipy
+trimesh>=4.5
+einops
+pyyaml
+huggingface_hub
+safetensors>=0.4

@@ -4,3 +4,20 @@ Thumbs.db
 *.bak_*
 _tmp/
 __pycache__/
+
+# Local inference files and build artifacts
+*.pyc
+checkpoints/
+*.pt
+*.safetensors
+.env
+out/
+out_*/
+*.ckpt
+*.egg-info/
+build/
+dist/
+/pot/
+/pot_seed*/
+/point2part-pot.zip
+/point2part-prompts.zip

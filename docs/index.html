@@ -455,6 +455,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .switch button[disabled]{opacity:.32;cursor:not-allowed}
 @media(max-width:700px){.stage .cond{width:64px;height:64px;right:10px;top:48px}}
 
+
+.playground{margin-top:36px;scroll-margin-top:calc(var(--nav) + 16px)}
+.playbar{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.playbar button{font-family:var(--font);cursor:pointer}
+.playbar a{font-size:14px;color:var(--kt1)}
+.playbar a:hover{color:#fff}
+#demo-host iframe{display:block;width:100%;height:clamp(620px,83vh,940px);border:0;border-radius:16px;background:#fff;margin-top:20px}
+@media(max-width:720px){#demo-host iframe{height:880px}}
 </style>
 </head>
 <body>
@@ -462,7 +470,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 (function(){
   if(history.scrollRestoration) history.scrollRestoration = 'manual';
-  if(location.hash){
+  if(location.hash && location.hash !== '#demo'){
     history.replaceState(null, '', location.pathname + location.search);
     addEventListener('DOMContentLoaded', () => scrollTo(0, 0));
     addEventListener('load', () => scrollTo(0, 0));
@@ -542,6 +550,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="prow"><span>from one image</span><div class="picks" id="picks-image"></div></div>
     </div>
 
+    <div class="playground" id="demo" hidden>
+      <div class="playbar">
+        <button class="act solid" id="open-demo" type="button" aria-expanded="false" aria-controls="demo-host">Try mesh segmentation</button>
+        <a id="space-link" target="_blank" rel="noopener">Open in Hugging Face ↗</a>
+      </div>
+      <div id="demo-host" hidden></div>
+    </div>
+    <script>
+    (() => {
+      // Set these public links after release. Never place access tokens here.
+      const spaceUrl = "https://huggingface.co/spaces/henry000/Point2Part";
+      const embedUrl = "https://henry000-point2part.hf.space/";
+      const modelUrl = "https://huggingface.co/henry000/Point2Part";
+      const actions = document.querySelector('.titleover .acts');
+      function link(label, href) {
+        const a = document.createElement('a');
+        a.className = 'act';
+        a.textContent = label;
+        a.href = href;
+        if (!href.startsWith('#')) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+        actions.append(a);
+      }
+      if (modelUrl) link('Weights', modelUrl);
+      if (!spaceUrl || !embedUrl) return;
+      const panel = document.getElementById('demo');
+      const button = document.getElementById('open-demo');
+      const host = document.getElementById('demo-host');
+      document.getElementById('space-link').href = spaceUrl;
+      panel.hidden = false;
+      link('Live demo', '#demo');
+      function toggle(open) {
+        if (open && !host.firstElementChild) {
+          const frame = document.createElement('iframe');
+          frame.title = 'Point2Part interactive mesh segmentation';
+          frame.src = embedUrl;
+          frame.allowFullscreen = true;
+          frame.referrerPolicy = 'no-referrer';
+          host.append(frame);
+        }
+        host.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        button.textContent = open ? 'Hide demo' : 'Try mesh segmentation';
+      }
+      button.addEventListener('click', () => toggle(host.hidden));
+      actions.querySelector('a[href="#demo"]').addEventListener('click', () => toggle(true));
+      if (location.hash === '#demo') {
+        toggle(true);
+        window.addEventListener('load', () => panel.scrollIntoView(), {once: true});
+      }
+    })();
+    </script>
   </div>
 </section>
 
@@ -688,8 +750,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   author  = {Tsui, Hao-Tang and Tuan, Yu-Rou and Ugrinovic, Nicol{\'a}s and
              Shiratori, Takaaki and Ma, Xiaoxuan and Kitani, Kris},
   booktitle = {International Conference on Learning Representations},
-  year    = {2027},
-  url     = {https://arxiv.org/abs/2609.38180}
+  year    = {2027}
 }</pre>
     </div>
   </div>

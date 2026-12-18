@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "point2part"
+version = "0.1.0.dev0"
+description = "Promptable 3D mesh segmentation"
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+eval = ["pandas"]
+eval-parts = ["pandas", "libigl==2.6.2", "networkx", "fast-simplification"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["point2part*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"point2part.hunyuan_vae" = ["LICENSE", "Notice.txt"]
