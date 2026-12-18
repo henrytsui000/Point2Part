@@ -457,13 +457,73 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:700px){.stage .cond{width:64px;height:64px;right:10px;top:48px}}
 
 
-.playground{margin-top:36px;scroll-margin-top:calc(var(--nav) + 16px)}
-.playbar{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
-.playbar button{font-family:var(--font);cursor:pointer}
-.playbar a{font-size:14px;color:var(--kt1)}
-.playbar a:hover{color:#fff}
-#demo-host iframe{display:block;width:100%;height:clamp(620px,83vh,940px);border:0;border-radius:16px;background:#fff;margin-top:20px}
-@media(max-width:720px){#demo-host iframe{height:880px}}
+#parts{padding-top:25px}
+#demo{scroll-margin-top:calc(var(--nav) + 24px)}
+.part-tabs{display:flex;align-items:center;gap:clamp(24px,3vw,38px);border-bottom:1px solid var(--kline)}
+.part-tabs button{display:inline-flex;align-items:center;gap:.42em;position:relative;cursor:pointer;
+  padding:0 0 14px;border:0;background:none;font:600 clamp(21px,2.2vw,28px)/1.2 var(--font);
+  color:var(--kt1);letter-spacing:-.025em;transition:color .17s}
+.part-tabs svg{width:.85em;height:.85em;fill:none;stroke:currentColor;stroke-width:1.7;
+  stroke-linejoin:round;stroke-linecap:round}
+.part-tabs button:hover,.part-tabs button[aria-selected=true]{color:#fff}
+#parts{--pin:calc(var(--nav) + 24px);--travel:80svh;--jump:60svh;overflow-anchor:none}
+#parts > .wrap{position:sticky;top:var(--pin)}
+#parts .scroll-space{height:var(--travel);pointer-events:none}
+#demo{position:absolute;top:calc(25px + var(--jump));scroll-margin-top:var(--pin);pointer-events:none}
+#explorer{position:relative}
+.part-tabs{position:relative}
+.part-tabs::after{content:"";position:absolute;bottom:-1px;height:3px;left:0;
+  width:var(--width,0px);transform:translateX(var(--left,0px));border-radius:4px;
+  background:linear-gradient(90deg,#80aeed,#b1a0e7);
+  transition:transform .42s cubic-bezier(.22,.75,.18,1),width .42s cubic-bezier(.22,.75,.18,1)}
+.part-panels{position:relative;overflow:clip;min-height:calc(100svh - var(--pin) - 35px)}
+#parts [role=tabpanel]{display:flow-root;opacity:1;visibility:visible;
+  transition:opacity .31s ease,translate .4s cubic-bezier(.22,.75,.18,1),visibility 0s}
+#panel-gallery{position:absolute;inset:0 0 auto;transform:translateY(var(--pan,0px))}
+#parts [role=tabpanel][inert]{pointer-events:none;visibility:hidden;opacity:0;
+  transition:opacity .22s ease,translate .32s ease,visibility 0s .32s}
+#panel-gallery[inert]{translate:0 -14px}
+#panel-live[inert]{translate:0 16px}
+#demo-host{position:relative}
+#demo-host iframe{position:relative;opacity:0;transition:opacity .3s}
+#demo-host.ready iframe{opacity:1}
+#demo-host:not(.ready)::before{position:absolute;inset:0;display:grid;place-items:center;
+  content:"Loading interactive demo…";font-size:15px;color:#525771}
+#parts.scrolling iframe,#parts.scrolling #big-stage canvas{pointer-events:none}
+@media(min-width:901px){
+  #parts #big-stage{height:clamp(338px,100svh - 354px,760px)}
+}
+@media(max-width:700px){
+  #parts .picks{gap:8px}
+  #parts .picks button{width:min(66px, (100vw - 80px)/5);height:auto;aspect-ratio:1}
+  #parts .prow{gap:6px}
+  #parts #big-stage{height:clamp(317px,100svh - 364px,520px)}
+}
+@media(hover:hover) and (pointer:fine){
+  #parts.passing iframe,#parts.passing #big-stage canvas{pointer-events:none}
+}
+.demo-touch{display:none}
+@media(pointer:coarse){
+  #demo-host.ready.touch-preview .demo-touch{display:flex;position:absolute;inset:0;align-items:flex-start;
+    justify-content:center;padding:0;background:transparent;border:0;touch-action:pan-y pinch-zoom}
+  .demo-touch span{margin-top:260px;background:#242638e8;color:white;border-radius:24px;
+    font:500 13px var(--font);padding:8px 16px;box-shadow:0 3px 12px #0f102122}
+}
+.demo-back{display:none}
+#demo-host:popover-open{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;border-radius:0;background:var(--k0)}
+#demo-host:popover-open iframe{height:calc(100dvh - 32px)}
+#demo-host:popover-open .demo-back{display:block;border:0;background:none;color:#fff;text-align:left;
+  font:500 14px var(--font);height:32px;width:100%;padding:0 14px;cursor:pointer}
+body:has(#demo-host:popover-open){overflow:hidden}
+#parts .lede{margin:16px 0 24px;font-size:clamp(16px,1.4vw,19px)}
+.demo-caption{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:6px 16px}
+.demo-caption a{font-size:14px;color:#a9c9ff;white-space:nowrap}
+#demo-host{border-radius:var(--r);overflow:hidden;background:#f6f7fb}
+#demo-host iframe{display:block;width:100%;height:clamp(700px,calc(100svh - 218px),940px);border:0}
+@media(max-width:1048px){#demo-host iframe{height:810px}}
+@media(max-width:810px){#demo-host iframe{height:810px}body.demo-visible #dock{visibility:hidden;pointer-events:none}}
+@media(max-width:520px){#parts .lede{margin:12px 0 18px;font-size:15px}.demo-caption{gap:0 12px}.part-tabs button{font-size:20px;padding-bottom:12px}}
 </style>
 </head>
 <body>
@@ -471,7 +531,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 (function(){
   if(history.scrollRestoration) history.scrollRestoration = 'manual';
-  if(location.hash && location.hash !== '#demo'){
+  if(location.hash && !['#demo','#parts'].includes(location.hash)){
     history.replaceState(null, '', location.pathname + location.search);
     addEventListener('DOMContentLoaded', () => scrollTo(0, 0));
     addEventListener('load', () => scrollTo(0, 0));
@@ -514,6 +574,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="acts">
       <a class="act solid" href="#parts">
         <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Explore parts</a>
+      <a class="act" href="#demo"><svg viewBox="0 0 24 24"><path d="M4 3l16 8-7 2-2 7z"/></svg>Live demo</a>
       <a class="act" href="https://arxiv.org/abs/2609.38180" target="_blank" rel="noopener">
         <svg class="glyph" viewBox="0 0 448 512"><g transform="matrix(1.55,0,0,-1.55,-123.19936,553.59966)"><path d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></g></svg>arXiv</a>
       <a class="act" href="https://github.com/henrytsui000/Point2Part" target="_blank" rel="noopener">
@@ -530,10 +591,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="dark" id="parts">
   <div class="wrap">
-    <h2 class="head"><span class="nm">Gallery</span></h2>
-    <p class="lede">Given one point prompt per desired part, our model produces the parts as a complete partition of the whole.</p>
-
-    <div class="stage" id="big-stage" style="margin-top:36px">
+    <div id="explorer">
+      <div class="part-tabs" role="tablist" aria-label="Explore Point2Part">
+        <button role="tab" type="button" id="tab-gallery" aria-selected="true" aria-controls="panel-gallery">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>Gallery
+        </button>
+        <button role="tab" type="button" id="tab-live" aria-selected="false" aria-controls="panel-live" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l17 8-7.5 2.5L11 21z"/></svg>Live Demo
+        </button>
+      </div>
+      <div class="part-panels">
+      <div role="tabpanel" id="panel-gallery" aria-labelledby="tab-gallery">
+        <p class="lede">Compare each input with its generated and segmented parts.</p>
+    <div class="stage" id="big-stage">
       <div class="switch" role="tablist" id="big-task">
         <button role="tab" data-kind="input" aria-selected="false">Input</button>
         <button role="tab" data-kind="mesh" aria-selected="true">Generated</button>
@@ -551,60 +621,166 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="prow"><span>from one image</span><div class="picks" id="picks-image"></div></div>
     </div>
 
-    <div class="playground" id="demo" hidden>
-      <div class="playbar">
-        <button class="act solid" id="open-demo" type="button" aria-expanded="false" aria-controls="demo-host">Try mesh segmentation</button>
-        <a id="space-link" target="_blank" rel="noopener">Open in Hugging Face ↗</a>
       </div>
-      <div id="demo-host" hidden></div>
+      <div role="tabpanel" id="panel-live" aria-labelledby="tab-live" inert>
+        <div class="demo-caption lede">
+          <span>Click on a mesh to segment it into parts.</span>
+          <a href="https://huggingface.co/spaces/henry000/Point2Part" target="_blank" rel="noopener">Open on Hugging Face ↗</a>
+        </div>
+        <div id="demo-host"></div>
+      </div>
+      </div>
     </div>
     <script>
     (() => {
-      // Set these public links after release. Never place access tokens here.
-      const spaceUrl = "https://huggingface.co/spaces/henry000/Point2Part";
-      const embedUrl = "https://henry000-point2part.hf.space/";
-      const modelUrl = "https://huggingface.co/henry000/Point2Part";
-      const actions = document.querySelector('.titleover .acts');
-      function link(label, href) {
-        const a = document.createElement('a');
-        a.className = 'act';
-        a.textContent = label;
-        a.href = href;
-        if (!href.startsWith('#')) {
-          a.target = '_blank';
-          a.rel = 'noopener';
-        }
-        actions.append(a);
+      const byId = id => document.getElementById(id);
+      const section = byId('parts'), pin = section.querySelector('.wrap');
+      const bar = section.querySelector('.part-tabs'), tabs = [...bar.querySelectorAll('button')];
+      const gallery = byId('panel-gallery'), demo = byId('panel-live'), host = byId('demo-host');
+      const clip = byId('big-clip');
+      let live = false, overflow = 0, threshold = 0, jump = 0, inset = 0, pan = 0;
+      let framePending = false, idleTimer, near = false;
+      const activate = document.createElement('button');
+      activate.type = 'button';
+      activate.className = 'demo-touch';
+      activate.innerHTML = '<span>Tap to interact</span>';
+      const back = document.createElement('button');
+      back.type = 'button';
+      back.className = 'demo-back';
+      back.textContent = '← Back to project';
+      back.onclick = () => host.hidePopover();
+      activate.onclick = () => {
+        host.classList.remove('touch-preview');
+        if (!host.showPopover) return;
+        host.popover = 'auto';
+        host.showPopover();
+        back.focus({preventScroll:true});
+      };
+      host.addEventListener('toggle', e => {
+        if (e.newState !== 'closed') return;
+        host.removeAttribute('popover');
+        host.classList.add('touch-preview');
+        activate.focus({preventScroll:true});
+      });
+      function prepare() {
+        if (host.firstElementChild) return;
+        const frame = document.createElement('iframe');
+        frame.title = 'Point2Part interactive mesh segmentation';
+        frame.src = 'https://henry000-point2part.hf.space/';
+        frame.allowFullscreen = true;
+        frame.referrerPolicy = 'no-referrer';
+        frame.onload = () => host.classList.add('ready');
+        host.append(back,frame,activate);
       }
-      if (modelUrl) link('Weights', modelUrl);
-      if (!spaceUrl || !embedUrl) return;
-      const panel = document.getElementById('demo');
-      const button = document.getElementById('open-demo');
-      const host = document.getElementById('demo-host');
-      document.getElementById('space-link').href = spaceUrl;
-      panel.hidden = false;
-      link('Live demo', '#demo');
-      function toggle(open) {
-        if (open && !host.firstElementChild) {
-          const frame = document.createElement('iframe');
-          frame.title = 'Point2Part interactive mesh segmentation';
-          frame.src = embedUrl;
-          frame.allowFullscreen = true;
-          frame.referrerPolicy = 'no-referrer';
-          host.append(frame);
-        }
-        host.hidden = !open;
-        button.setAttribute('aria-expanded', String(open));
-        button.textContent = open ? 'Hide demo' : 'Try mesh segmentation';
+      function underline() {
+        const active = tabs[Number(live)];
+        bar.style.setProperty('--left',active.offsetLeft+'px');
+        bar.style.setProperty('--width',active.offsetWidth+'px');
       }
-      button.addEventListener('click', () => toggle(host.hidden));
-      actions.querySelector('a[href="#demo"]').addEventListener('click', () => toggle(true));
+      function select(next) {
+        if (live === next) return;
+        live = next;
+        if (live && near) prepare();
+        host.classList.toggle('touch-preview',live);
+        const oldPanel = live ? gallery : demo;
+        const refocus = oldPanel.contains(document.activeElement) || bar.contains(document.activeElement);
+        tabs.forEach((tab,i) => {
+          const on = i === Number(live);
+          tab.setAttribute('aria-selected',String(on));
+          tab.tabIndex = on ? 0 : -1;
+        });
+        gallery.inert = live;
+        demo.inert = !live;
+        if (refocus) tabs[Number(live)].focus({preventScroll:true});
+        underline();
+        if (live) clip.pause();
+        else if (clip.getAttribute('src') && !clip.hidden) clip.play().catch(() => {});
+      }
+      function progress() {
+        return inset - section.getBoundingClientRect().top;
+      }
+      function update() {
+        framePending = false;
+        const y = progress();
+        const nextPan = Math.max(0, Math.min(overflow, y));
+        if (pan !== nextPan) {
+          pan = nextPan;
+          gallery.style.setProperty('--pan',-pan+'px');
+        }
+        // A small dead band keeps touchpad jitter from reversing the transition.
+        select(y >= threshold + (live ? -24 : 0));
+        document.body.classList.toggle('demo-visible',live && near && pin.getBoundingClientRect().bottom > 0);
+      }
+      function measure() {
+        const top = parseFloat(getComputedStyle(pin).top);
+        inset = top - parseFloat(getComputedStyle(section).paddingTop);
+        const available = innerHeight - top - bar.offsetHeight;
+        overflow = Math.max(0, gallery.offsetHeight + 20 - available);
+        threshold = overflow + Math.max(155,innerHeight*.26);
+        jump = threshold + Math.max(100,innerHeight*.16);
+        section.style.setProperty('--jump',jump+'px');
+        section.style.setProperty('--travel',jump + Math.max(85,innerHeight*.12)+'px');
+        underline();
+        update();
+      }
+      function go(i) {
+        if(i === Number(live)) return;
+        const target = i ? byId('demo') : section;
+        section.classList.remove("passing");
+        if (i) prepare();
+        history.replaceState(null,'',i ? '#demo' : '#parts');
+        target.scrollIntoView({block:'start',behavior:'instant'});
+        update();
+      }
+      tabs.forEach((tab,i) => {
+        tab.onclick = () => go(i);
+        tab.onkeydown = event => {
+          const target = {ArrowLeft:1-i,ArrowRight:1-i,Home:0,End:1}[event.key];
+          if (target === undefined) return;
+          event.preventDefault();
+          go(target);
+          tabs[target].focus({preventScroll:true});
+        };
+      });
+      new IntersectionObserver(([e]) => {
+        near = e.isIntersecting;
+        if (near) prepare();
+        update();
+      },{rootMargin:'180px 0px'}).observe(pin);
+      const size = new ResizeObserver(measure);
+      [bar,gallery, ...tabs].forEach(el=>size.observe(el));
+      addEventListener('resize',measure);
+      addEventListener('scroll',() => {
+        if (!framePending) {framePending=true; requestAnimationFrame(update);}
+        if (!near) return;
+        section.classList.add('scrolling');
+        clearTimeout(idleTimer);
+        idleTimer=setTimeout(()=>section.classList.remove('scrolling'),190);
+      },{passive:true});
+      // Keep a continuous wheel gesture on the page until the pointer moves into the viewer.
+      addEventListener('wheel',event=>{
+        if (!near || !event.deltaY || event.ctrlKey) return;
+        section.classList.add('passing');
+      },{passive:true});
+      addEventListener('pointermove',event=>{
+        if (event.movementX || event.movementY) section.classList.remove('passing');
+      },{passive:true});
+      section.addEventListener('pointerdown',()=>section.classList.remove('passing'),{passive:true});
+      measure();
       if (location.hash === '#demo') {
-        toggle(true);
-        window.addEventListener('load', () => panel.scrollIntoView(), {once: true});
+        prepare();
+        addEventListener('DOMContentLoaded',()=>{
+          measure();
+          byId('demo').scrollIntoView({block:'start',behavior:'instant'});
+          update();
+        },{once:true});
       }
     })();
+
     </script>
+  </div>
+  <span id="demo" aria-hidden="true"></span>
+  <div class="scroll-space" aria-hidden="true">
   </div>
 </section>
 
@@ -867,6 +1043,7 @@ function viewer(stage, tagEl, taskEl, picksEl, rangeEl, condEl, shotEl, clipEl, 
   const rim = new THREE.DirectionalLight(0xffffff, 1.1); rim.position.set(-2, 3, -4); scene.add(rim);
 
   const fit = () => { const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
     ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   new ResizeObserver(fit).observe(stage); fit();
 
@@ -903,7 +1080,7 @@ function viewer(stage, tagEl, taskEl, picksEl, rangeEl, condEl, shotEl, clipEl, 
     if (cl) {
       if (!clipEl.src.endsWith(cl)) clipEl.src = cl;
       clipEl.hidden = false;
-      clipEl.play().catch(() => {});
+      if (!stage.closest("[inert]")) clipEl.play().catch(() => {});
       ren.domElement.style.visibility = 'hidden';
       rangeEl.parentElement.style.visibility = 'hidden';
       return;
@@ -969,7 +1146,7 @@ function viewer(stage, tagEl, taskEl, picksEl, rangeEl, condEl, shotEl, clipEl, 
   });
   rangeEl.oninput = apart;
   load();
-  (function tick(){ requestAnimationFrame(tick); ctl.update(); ren.render(scene, cam); })();
+  (function tick(){ requestAnimationFrame(tick); if (!group || stage.closest("[inert]")) return; ctl.update(); ren.render(scene, cam); })();
 }
 
 viewer(document.getElementById('big-stage'), document.getElementById('big-tag'),
